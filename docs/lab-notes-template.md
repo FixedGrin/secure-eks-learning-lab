@@ -1,0 +1,11 @@
+# Lab / date
+- Hypothesis:
+- Build:
+- Problem encountered:
+- Investigation and understanding:
+- Fix:
+- Actual evidence (sanitised):
+- Expected vs actual, including negative checks:
+- Remaining risks:
+- Cleanup verified:
+- Next improvement:

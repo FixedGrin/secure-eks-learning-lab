@@ -1,0 +1,31 @@
+name: Validate
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  terraform:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: infrastructure/terraform
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.12.2
+      - run: terraform fmt -check -recursive
+      - run: terraform init -backend=false -input=false
+      - run: terraform validate
+  manifests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pyyaml==6.0.2
+      - run: |
+          python - <<'PY'
+          import pathlib, yaml
+          for root in ('kubernetes', 'labs'):
+              for p in pathlib.Path(root).rglob('*.yaml'):
+                  for doc in yaml.safe_load_all(p.read_text()):
+                      assert all(k in doc for k in ('apiVersion','kind','metadata')), p
+          PY

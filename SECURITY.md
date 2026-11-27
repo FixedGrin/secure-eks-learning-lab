@@ -1,0 +1,2 @@
+# Security
+This is an experimental learning lab, not production infrastructure. Never use company accounts, real secrets or sensitive data. Report vulnerabilities privately via GitHub private vulnerability reporting if enabled; otherwise do not post credentials or exploit details publicly. Do not commit state, plans, real tfvars, kubeconfig or raw logs. Rotate exposed credentials immediately. Review staged changes before pushing.
