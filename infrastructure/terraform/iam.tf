@@ -1,7 +1,7 @@
 resource "aws_iam_role" "cluster" {
-  name_prefix        = "eks-learning-cluster-"
+  name_prefix = "eks-learning-cluster-"
   assume_role_policy = jsonencode({
-    Version   = "2012-10-17"
+    Version = "2012-10-17"
     Statement = [{
       Effect    = "Allow"
       Principal = { Service = "eks.amazonaws.com" }
@@ -16,10 +16,10 @@ resource "aws_iam_role_policy_attachment" "cluster" {
 }
 
 resource "aws_iam_role" "node" {
-  count              = var.enable_nodes ? 1 : 0
-  name_prefix        = "eks-learning-node-"
+  count       = var.enable_nodes ? 1 : 0
+  name_prefix = "eks-learning-node-"
   assume_role_policy = jsonencode({
-    Version   = "2012-10-17"
+    Version = "2012-10-17"
     Statement = [{
       Effect    = "Allow"
       Principal = { Service = "ec2.amazonaws.com" }
